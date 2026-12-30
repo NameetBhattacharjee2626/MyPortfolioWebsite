@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.name }} — Desktop{% endblock %}
+
+{% block content %}
+<div class="desktop">
+  <!-- Animated Aurora Wallpaper Layer -->
+  <div class="wallpaper" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <!-- Floating Liquid Glass Menu Bar -->
+  <header class="menubar">
+    <div class="menubar-left">
+      <button type="button" class="brand-pill" data-open="about">{{ profile.initials }}</button>
+      <span class="menubar-brand">{{ profile.short_name }}OS</span>
+      <button type="button" class="menu-btn" data-open="finder">Finder</button>
+      <button type="button" class="menu-btn" data-open="terminal">Terminal</button>
+      <button type="button" class="menu-btn" data-open="about">About</button>
+      <button type="button" class="menu-btn" data-open="contact">Contact</button>
+    </div>
+    <div class="menubar-right">
+      <span class="status-pill"><span class="live-dot"></span>Open to SDE / DSP</span>
+      <span id="live-clock" class="clock"></span>
+    </div>
+  </header>
+
+  <!-- Ambient Desktop Backdrop Label -->
+  <div class="desktop-hero" aria-hidden="true">
+    <p class="hero-eyebrow">EXPLORE IT LIKE A DESKTOP</p>
+    <h1>{{ profile.name }}</h1>
+    <p>{{ profile.role }}</p>
+  </div>
+
+  <!-- Windows Layer -->
+  <main class="workspace">
+    <!-- Finder Window (Data-Driven Projects) -->
+    <section class="window active" id="win-finder" aria-label="Finder Projects">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button type="button" class="light close" data-close="finder" aria-label="Close Finder"></button>
+          <button type="button" class="light minimize" data-min="finder" aria-label="Minimize Finder"></button>
+          <button type="button" class="light maximize" data-max="finder" aria-label="Maximize Finder"></button>
+        </div>
+        <div class="window-title">Finder — Projects</div>
+      </div>
+      <div class="finder-layout">
+        <aside class="finder-sidebar" id="finder-sidebar">
+          <div class="sidebar-label">Locations</div>
+        </aside>
+        <div class="finder-grid" id="finder-grid"></div>
+        <aside class="finder-preview" id="finder-preview">
+          <p class="muted">Loading projects...</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Terminal Window -->
+    <section class="window active" id="win-terminal" aria-label="Terminal">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button type="button" class="light close" data-close="terminal" aria-label="Close Terminal"></button>
+          <button type="button" class="light minimize" data-min="terminal" aria-label="Minimize Terminal"></button>
+          <button type="button" class="light maximize" data-max="terminal" aria-label="Maximize Terminal"></button>
+        </div>
+        <div class="window-title">zsh — {{ profile.short_name | lower }}@portfolio</div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="term-line info">Welcome to {{ profile.short_name }}OS Terminal. Type <span>help</span> to begin.</div>
+        <div class="term-output" id="term-output"></div>
+        <div class="term-input-row">
+          <span class="prompt">{{ profile.short_name | lower }}@os ~ %</span>
+          <input type="text" id="term-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Window -->
+    <section class="window" id="win-about" aria-label="About">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button type="button" class="light close" data-close="about" aria-label="Close About"></button>
+          <button type="button" class="light minimize" data-min="about" aria-label="Minimize About"></button>
+          <button type="button" class="light maximize" data-max="about" aria-label="Maximize About"></button>
+        </div>
+        <div class="window-title">About {{ profile.short_name }}</div>
+      </div>
+      <div class="window-body">
+        <div class="about-header">
+          <div class="avatar-ring">{{ profile.initials }}</div>
+          <div>
+            <h2>{{ profile.name }}</h2>
+            <p class="muted">{{ profile.location }}</p>
+          </div>
+        </div>
+        <p class="about-role">{{ profile.role }}</p>
+        <p class="about-bio">{{ profile.bio }}</p>
+        <div class="cta-row">
+          <button type="button" class="glass-btn primary" data-open="finder">Open Finder</button>
+          <button type="button" class="glass-btn" data-open="terminal">Run Terminal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Window -->
+    <section class="window" id="win-contact" aria-label="Contact">
+      <div class="titlebar">
+        <div class="traffic-lights">
+          <button type="button" class="light close" data-close="contact" aria-label="Close Contact"></button>
+          <button type="button" class="light minimize" data-min="contact" aria-label="Minimize Contact"></button>
+          <button type="button" class="light maximize" data-max="contact" aria-label="Maximize Contact"></button>
+        </div>
+        <div class="window-title">Mail — Contact</div>
+      </div>
+      <div class="window-body contact-cards">
+        <a class="contact-card" href="mailto:{{ profile.email }}">
+          <strong>Email</strong><span>{{ profile.email }}</span>
+        </a>
+        <a class="contact-card" href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">
+          <strong>GitHub</strong><span>Explore repositories</span>
+        </a>
+        <a class="contact-card" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">
+          <strong>LinkedIn</strong><span>Connect professionally</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Liquid Glass Dock -->
+  <nav class="dock" aria-label="Dock">
+    <button type="button" class="dock-item" data-open="finder" title="Finder (Projects)">
+      <span class="dock-icon icon-finder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+        </svg>
+      </span>
+      <span class="dot active-dot" id="dot-finder"></span>
+    </button>
+
+    <button type="button" class="dock-item" data-open="terminal" title="Terminal (Skills)">
+      <span class="dock-icon icon-terminal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 7l5 5-5 5M12 17h7" />
+        </svg>
+      </span>
+      <span class="dot active-dot" id="dot-terminal"></span>
+    </button>
+
+    <button type="button" class="dock-item" data-open="about" title="About">
+      <span class="dock-icon icon-about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c1.5-4 14.5-4 16 0" />
+        </svg>
+      </span>
+      <span class="dot" id="dot-about"></span>
+    </button>
+
+    <button type="button" class="dock-item" data-open="contact" title="Contact">
+      <span class="dock-icon icon-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </svg>
+      </span>
+      <span class="dot" id="dot-contact"></span>
+    </button>
+  </nav>
+</div>
+{% endblock %}
